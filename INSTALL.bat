@@ -70,9 +70,29 @@ if errorlevel 1 (
     echo [OK] APP_KEY already configured.
 )
 
-:: 6. Migrate & Seed MySQL database
-echo [..] Clearing config cache and running MySQL migrations...
+:: 6. Auto-import SQL dump (if empty DB) + Migrate & Seed MySQL database
+echo [..] Clearing config cache and checking database tables...
 php artisan config:clear
+php -r "try { $p = new PDO('mysql:host=127.0.0.1;port=3306;dbname=daxton_itss_test_1', 'root', ''); exit(count($p->query('SHOW TABLES')->fetchAll()) > 0 ? 0 : 1); } catch (Throwable $e) { exit(1); }"
+if errorlevel 1 (
+    if exist "database\daxton_itss_test_1.sql" (
+        echo [..] Importing database\daxton_itss_test_1.sql automatically...
+        if exist "C:\xampp\mysql\bin\mysql.exe" (
+            "C:\xampp\mysql\bin\mysql.exe" -u root -h 127.0.0.1 -P 3306 --default-character-set=utf8mb4 daxton_itss_test_1 < "database\daxton_itss_test_1.sql"
+        ) else (
+            where mysql >nul 2>nul
+            if not errorlevel 1 (
+                mysql -u root -h 127.0.0.1 -P 3306 --default-character-set=utf8mb4 daxton_itss_test_1 < "database\daxton_itss_test_1.sql"
+            ) else (
+                echo [..] mysql.exe not found — running Laravel migrations and seeders instead...
+            )
+        )
+    )
+) else (
+    echo [OK] Database daxton_itss_test_1 already has tables ^(keeping existing data^).
+)
+
+echo [..] Running any pending MySQL migrations...
 php artisan migrate --force
 if errorlevel 1 (
     echo [ERROR] Database migration failed. Check .env DB credentials and MySQL status.
@@ -80,9 +100,14 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [..] Seeding default admin accounts ^& sample data...
-php artisan db:seed --force
-php artisan db:seed --class=SuiteSeeder --force
+php -r "try { $p = new PDO('mysql:host=127.0.0.1;port=3306;dbname=daxton_itss_test_1', 'root', ''); exit(((int)$p->query('SELECT COUNT(*) FROM users')->fetchColumn()) > 0 ? 0 : 1); } catch (Throwable $e) { exit(1); }"
+if errorlevel 1 (
+    echo [..] Seeding default admin accounts ^& sample data...
+    php artisan db:seed --force
+    php artisan db:seed --class=SuiteSeeder --force
+) else (
+    echo [OK] Admin accounts ^& sample data already loaded.
+)
 
 :: 7. Storage symlink for uploaded Instagram photos
 if not exist "public\storage" (

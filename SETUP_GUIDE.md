@@ -68,11 +68,11 @@ php artisan serve --host=127.0.0.1 --port=8000
 ```
 
 ### Alternative: Import Database Directly via phpMyAdmin
-A full SQL backup is included at **`database/daxton_itss.sql`**.
+A clean, ready-to-import SQL dump (no live session cookies) is included at **`database/daxton_itss_test_1.sql`** — and **`INSTALL.bat`** automatically imports it for you if the database is empty!
 1. Start **Apache + MySQL** in XAMPP.
 2. Open **`http://localhost/phpmyadmin`**.
 3. Create a database named **`daxton_itss_test_1`** (`utf8mb4_unicode_ci`).
-4. Click **Import** → choose `database/daxton_itss.sql` → click **Import**.
+4. Click **Import** → choose `database/daxton_itss_test_1.sql` → click **Import**.
 
 ---
 
