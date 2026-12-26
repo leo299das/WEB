@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 namespace Database\Seeders;
 
@@ -199,7 +199,7 @@ class SuiteSeeder extends Seeder
                 'actor_name' => 'System',
                 'action' => 'suite.initialized',
                 'target_type' => 'Database',
-                'details' => 'Enterprise Admin Suite, Daxfyn Finance Tracker & Digital Marketing Agency Hub seeded in MySQL daxton_itss.',
+                'details' => 'Enterprise Admin Suite, Daxfyn Finance Tracker & Digital Marketing Agency Hub seeded in MySQL daxton_itss_test_1.',
                 'ip_address' => '127.0.0.1',
             ]);
         }

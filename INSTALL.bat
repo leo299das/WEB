@@ -21,9 +21,9 @@ if errorlevel 1 (
 for /f "tokens=*" %%v in ('php -r "echo PHP_VERSION;"') do set PHPVER=%%v
 echo [OK] PHP detected: %PHPVER%
 
-:: 2. Check XAMPP MySQL connection & create database daxton_itss
+:: 2. Check XAMPP MySQL connection & create database daxton_itss_test_1
 echo [..] Checking MySQL connection ^(127.0.0.1:3306, user: root^)...
-php -r "try { $p = new PDO('mysql:host=127.0.0.1;port=3306', 'root', ''); $p->exec('CREATE DATABASE IF NOT EXISTS `daxton_itss` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); echo '[OK] MySQL connected ^& database daxton_itss ready' . PHP_EOL; } catch (Throwable $e) { echo '[ERROR] ' . $e->getMessage() . PHP_EOL; exit(1); }"
+php -r "try { $p = new PDO('mysql:host=127.0.0.1;port=3306', 'root', ''); $p->exec('CREATE DATABASE IF NOT EXISTS `daxton_itss_test_1` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); echo '[OK] MySQL connected ^& database daxton_itss_test_1 ready' . PHP_EOL; } catch (Throwable $e) { echo '[ERROR] ' . $e->getMessage() . PHP_EOL; exit(1); }"
 if errorlevel 1 (
     echo.
     echo [ACTION REQUIRED] Open XAMPP Control Panel and click START next to MySQL,

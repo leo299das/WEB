@@ -24,7 +24,7 @@ Install these two tools before running the website:
 1. Copy/extract the **`DAXTON ITSS`** folder onto the PC (e.g. `C:\DAXTON ITSS` or `D:\DAXTON ITSS`).
 2. Open **XAMPP Control Panel** and click **Start** next to **MySQL** *(Apache is optional unless you want phpMyAdmin)*.
 3. Double-click **`INSTALL.bat`** inside the `DAXTON ITSS` folder.
-   - It automatically creates the MySQL database **`daxton_itss`**, runs all migrations, seeds the admin accounts & sample data, links storage, and verifies the build.
+   - It automatically creates the MySQL database **`daxton_itss_test_1`**, runs all migrations, seeds the admin accounts & sample data, links storage, and verifies the build.
 4. Double-click **`START.bat`** anytime you want to open the website!
    - It automatically opens **`http://127.0.0.1:8000`** in your browser.
    - Keep the terminal window open while using the site; close it or press `Ctrl+C` to stop.
@@ -39,7 +39,7 @@ If you prefer running commands manually in Terminal / PowerShell:
 # 1. Start MySQL (XAMPP / Homebrew / MySQL service), then enter the project folder
 cd "DAXTON ITSS"
 
-# 2. Copy environment file (already configured for MySQL daxton_itss)
+# 2. Copy environment file (already configured for MySQL daxton_itss_test_1)
 cp .env.example .env
 
 # 3. Install PHP dependencies (skip if vendor/ already copied)
@@ -48,8 +48,8 @@ composer install
 # 4. Generate application key
 php artisan key:generate
 
-# 5. Create MySQL database 'daxton_itss' (via phpMyAdmin or MySQL CLI)
-#    CREATE DATABASE daxton_itss CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+# 5. Create MySQL database 'daxton_itss_test_1' (via phpMyAdmin or MySQL CLI)
+#    CREATE DATABASE daxton_itss_test_1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 # 6. Run migrations & seeders
 php artisan migrate --force
@@ -71,7 +71,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 A full SQL backup is included at **`database/daxton_itss.sql`**.
 1. Start **Apache + MySQL** in XAMPP.
 2. Open **`http://localhost/phpmyadmin`**.
-3. Create a database named **`daxton_itss`** (`utf8mb4_unicode_ci`).
+3. Create a database named **`daxton_itss_test_1`** (`utf8mb4_unicode_ci`).
 4. Click **Import** → choose `database/daxton_itss.sql` → click **Import**.
 
 ---
