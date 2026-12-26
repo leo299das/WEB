@@ -66,8 +66,8 @@
                     @csrf
                     <div>
                         <label for="email" class="block font-mono-tech text-[10px] uppercase text-muted mb-1.5">Email Address</label>
-                        <input id="email" type="email" name="email" value="{{ old('email', 'admin@daxtonitss.com') }}" required autofocus
-                               class="w-full border border-ink/25 bg-paper px-4 py-3 text-sm focus:border-crimson focus:outline-none">
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                               class="w-full border border-ink/25 bg-paper px-4 py-3 text-sm focus:border-crimson focus:outline-none" placeholder="name@daxtonitss.com">
                         @error('email')<p class="mt-1 text-xs text-crimson">{{ $message }}</p>@enderror
                     </div>
 
@@ -86,12 +86,6 @@
                         Sign In to Portal →
                     </button>
                 </form>
-
-                <div class="mt-6 pt-5 border-t border-ink/10 font-mono-tech text-[10px] text-muted space-y-1">
-                    <div class="uppercase text-ink/60 font-semibold">Seeded Local Admin (MySQL)</div>
-                    <div>Email: <code class="bg-stone px-1.5 py-0.5 text-ink">admin@daxtonitss.com</code></div>
-                    <div>Pass: <code class="bg-stone px-1.5 py-0.5 text-ink">Daxton@2026</code></div>
-                </div>
             </div>
         </div>
     </div>
